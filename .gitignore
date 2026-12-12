@@ -1,0 +1,6 @@
+.flatpak-builder/
+flatpak_app/
+build/
+repo/
+*.flatpak
+flatpak-github-action-modified-*
