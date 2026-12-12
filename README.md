@@ -42,6 +42,12 @@ The Flatpak runs in a sandbox, so it leaves any KStars or INDI already installed
   `cp -a ~/.indi ~/.indi-backup`.
 - **Kept apart from the other KStars:** KStars' settings and data, which are in
   `~/.var/app/org.kde.kstars`. It starts with fresh settings.
+- **Shared with the other KStars:** the astrometry index files in `~/.local/share/kstars/astrometry`
+  (read-write, so index files downloaded by either KStars land in the same place). The Flatpak looks
+  in its own data folder by default, so add this folder once: Ekos > Align > Options... >
+  StellarSolver > Index Files, add `/home/<user>/.local/share/kstars/astrometry`. If the index files
+  are somewhere else, grant that folder instead:
+  `flatpak override --user --filesystem=<folder> org.kde.kstars`.
 - **Camera udev rules:** the Flatpak doesn't install them, so the camera rules must be on the Pi
   itself. If an earlier INDI install put the ZWO, Player One and SVBony rules there, nothing more is
   needed (`ls /lib/udev/rules.d /etc/udev/rules.d | grep -iE 'asi|player|svbony'`).
